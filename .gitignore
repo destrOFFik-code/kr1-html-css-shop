@@ -15,3 +15,7 @@ Thumbs.db
 # Переменные окружения
 .env
 .env.*
+
+# Сборка React
+node_modules/
+dist/
