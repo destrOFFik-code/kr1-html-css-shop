@@ -3,7 +3,7 @@ import { Link, NavLink, Outlet, Route, Routes, useLocation } from 'react-router-
 import Icon from './shop/Icon.jsx';
 import { categories, catalogLink } from './shop/navigation.js';
 import { ShopProvider, useShop } from './shop/store.jsx';
-import { CatalogPage, ComparePage, HomePage, ProductPage } from './pages/Products.jsx';
+import { CatalogPage, ComparePage, FavoritesPage, HomePage, ProductPage } from './pages/Products.jsx';
 import { CartPage, CheckoutPage, OrderPage } from './pages/Order.jsx';
 import { AboutPage, DeliveryPage, NotFoundPage } from './pages/Info.jsx';
 
@@ -27,6 +27,7 @@ function Header() {
         <Brand />
         <nav className="site-nav" aria-label="Основное меню">
           <NavLink to="/catalog">Каталог</NavLink>
+          <NavLink to="/favorites">Избранное</NavLink>
           <NavLink to="/about">О магазине</NavLink>
           <NavLink to="/delivery">Доставка</NavLink>
         </nav>
@@ -84,6 +85,7 @@ function Footer() {
 
 function Layout() {
   const { pathname, hash } = useLocation();
+  const { favoriteNotice } = useShop();
 
   useEffect(() => {
     const target = hash ? document.getElementById(hash.slice(1)) : null;
@@ -102,7 +104,10 @@ function Layout() {
       <div id="page-top" />
       <a href="#main" className="skip-link">К содержимому</a>
       <Header />
-      <main id="main" className="wrap" tabIndex="-1"><Outlet /></main>
+      <main id="main" className="wrap" tabIndex="-1">
+        {favoriteNotice && <p className="meta shop-notice" role="status">{favoriteNotice}</p>}
+        <Outlet />
+      </main>
       <Footer />
     </>
   );
@@ -115,6 +120,7 @@ export default function App() {
         <Route element={<Layout />}>
           <Route index element={<HomePage />} />
           <Route path="catalog" element={<CatalogPage />} />
+          <Route path="favorites" element={<FavoritesPage />} />
           <Route path="product/:id" element={<ProductPage />} />
           <Route path="compare" element={<ComparePage />} />
           <Route path="cart" element={<CartPage />} />

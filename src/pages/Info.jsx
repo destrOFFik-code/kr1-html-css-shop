@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import Icon from '../shop/Icon.jsx';
 import { catalogLink } from '../shop/navigation.js';
@@ -9,11 +9,46 @@ export function PageTitle({ children }) {
 }
 
 const questions = [
-  ['Кофе продаётся в зёрнах?', 'Да. В каталоге указаны вес упаковки, степень обжарки и вкусовые ноты. Помол подбирайте под способ заваривания.'],
+  ['Можно ли заказать молотый кофе?', 'Да. В карточке кофе выберите зёрна или помол для воронки, френч-пресса или гейзерной кофеварки.'],
   ['Какие фильтры подойдут к воронке?', 'К нашей керамической воронке подходят конусные фильтры размера 02. У френч-пресса уже есть встроенный металлический фильтр.'],
   ['Нужны ли весы, если я только начинаю?', 'Можно начать с того, что уже есть на кухне. Весы пригодятся, когда захочется точнее отмерять кофе и воду и повторять удачные пропорции.'],
-  ['Где посмотреть оформленный заказ?', 'Введите номер на странице проверки заказа в том же браузере, где оформляли его. Это учебная покупка без оплаты и доставки.'],
+  ['Где посмотреть оформленный заказ?', 'Откройте историю на странице проверки заказа в том же браузере, где его оформили. Можно также найти заказ по номеру.'],
 ];
+
+const recipes = [
+  { name: 'Воронка', grams: 15 },
+  { name: 'Френч-пресс', grams: 16 },
+];
+const recipeWater = 250;
+const gramsFormat = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 1 });
+
+function BrewCalculator() {
+  const [method, setMethod] = useState('0');
+  const [water, setWater] = useState(String(recipeWater));
+  const recipe = recipes[Number(method)];
+  const grams = Number(water) / recipeWater * recipe.grams;
+
+  return (
+    <div className="info-card brew-calculator">
+      <h3>Калькулятор заваривания</h3>
+      <div className="detail-actions">
+        <label className="stacked-field">
+          <span>Способ заваривания</span>
+          <select value={method} onChange={(event) => setMethod(event.target.value)}>
+            {recipes.map(({ name }, index) => <option value={index} key={name}>{name}</option>)}
+          </select>
+        </label>
+        <label className="stacked-field">
+          <span>Вода, мл</span>
+          <input type="number" min="1" step="any" value={water} onChange={(event) => setWater(event.target.value)} />
+        </label>
+      </div>
+      <output>
+        {Number(water) >= 1 && Number.isFinite(grams) ? `${gramsFormat.format(grams)} г кофе` : 'Укажите объём воды от 1 мл.'}
+      </output>
+    </div>
+  );
+}
 
 export function AboutPage() {
   return (
@@ -58,15 +93,16 @@ export function AboutPage() {
         <div className="info-grid guide-grid">
           <article className="info-card">
             <h3>Воронка</h3>
-            <p>Для начала возьмите 15 г кофе и 250 мл воды. Промойте бумажный фильтр горячей водой, слейте её и засыпьте молотый кофе. Сначала смочите кофе, затем добавляйте остальную воду порциями.</p>
+            <p>Для начала возьмите {recipes[0].grams} г кофе и {recipeWater} мл воды. Промойте бумажный фильтр горячей водой, слейте её и засыпьте молотый кофе. Сначала смочите кофе, затем добавляйте остальную воду порциями.</p>
             <a href="https://www.hario-europe.com/blogs/hario-community/v60-ambassadors-agnieszka-rojewska">Рецепт HARIO Europe <Icon name="arrow" /></a>
           </article>
           <article className="info-card">
             <h3>Френч-пресс</h3>
-            <p>Залейте кофе крупного помола горячей водой и перемешайте. Дайте настояться четыре минуты, затем медленно опустите поршень и разлейте кофе по чашкам.</p>
+            <p>Для начала возьмите {recipes[1].grams} г кофе крупного помола и {recipeWater} мл воды. Залейте кофе горячей водой и перемешайте. Дайте настояться четыре минуты, затем медленно опустите поршень и разлейте кофе по чашкам.</p>
             <a href="https://www.bodum.com/us/en/10948-04bus-brazil">Инструкция Bodum <Icon name="arrow" /></a>
           </article>
         </div>
+        <BrewCalculator />
       </section>
 
       <section className="about-section" id="faq" aria-labelledby="faq-title">

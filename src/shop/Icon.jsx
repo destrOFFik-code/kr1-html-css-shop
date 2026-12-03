@@ -13,6 +13,7 @@ const paths = {
   cup: 'M4 8h13v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8Zm13 1h2a2 2 0 0 1 0 4h-2M3 21h16M8 5V3m5 2V2',
   box: 'M4 7l8-4 8 4v10l-8 4-8-4V7Zm0 0 8 4 8-4m-8 4v10M8 5l8 4',
   check: 'm5 12 4 4L19 6',
+  heart: 'M12 20 4.7 12.9C-.1 8 6.7 2.4 12 7.7c5.3-5.3 12.1.3 7.3 5.2L12 20Z',
 };
 
 export default function Icon({ name }) {
